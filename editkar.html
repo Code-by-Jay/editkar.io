@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editkaro.in Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 5rem 1rem 3rem;
+      position: relative;
+    }
+
+    header h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      margin-bottom: 1rem;
+      color: #ff4655;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      animation: slideDown 1s ease;
+    }
+
+    header p {
+      color: #ccc;
+      font-size: 1.2rem;
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin: 2rem auto;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      background: rgba(15, 15, 15, 0.9);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .filter-buttons button {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.6rem 1.2rem;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .filter-buttons button.active, .filter-buttons button:hover {
+      background: #ff4655;
+      transform: scale(1.05);
+      border-color: #ff4655;
+    }
+
+    .portfolio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      padding: 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .portfolio-item {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      transition: transform 0.4s ease, opacity 0.3s ease;
+      opacity: 0;
+      transform: scale(0.9);
+      animation: fadeIn 0.6s forwards;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+    }
+
+    .portfolio-item:hover {
+      transform: scale(1.05);
+    }
+
+    .portfolio-item video {
+      width: 100%;
+      display: block;
+    }
+
+    .portfolio-item h3 {
+      padding: 1rem;
+      font-size: 1.1rem;
+      text-align: center;
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal video {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 15px;
+    }
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: #111;
+      margin-top: 3rem;
+    }
+    footer h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #ff4655;
+    }
+    footer p {
+      color: #aaa;
+      margin-bottom: 1rem;
+    }
+    footer button {
+      background: #ff4655;
+      color: #fff;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    footer button:hover {
+      background: #ff2e40;
+      transform: scale(1.05);
+    }
+
+    @media(max-width: 768px) {
+      header h1 {
+        font-size: 2.5rem;
+      }
+      .filter-buttons button {
+        font-size: 0.8rem;
+      }
+    }
+
+    @media(max-width: 500px) {
+      .portfolio {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Editkaro.in</h1>
+    <p>We create high-converting, engaging video content for your brand.</p>
+  </header>
+
+  <div class="filter-buttons">
+    <button class="active" onclick="filterVideos('all', event)">All</button>
+    <button onclick="filterVideos('short', event)">Short-form</button>
+    <button onclick="filterVideos('long', event)">Long-form</button>
+    <button onclick="filterVideos('gaming', event)">Gaming</button>
+    <button onclick="filterVideos('football', event)">Football Edits</button>
+    <button onclick="filterVideos('ecommerce', event)">E-commerce Ads</button>
+    <button onclick="filterVideos('documentary', event)">Documentary</button>
+    <button onclick="filterVideos('color', event)">Color Grading</button>
+    <button onclick="filterVideos('anime', event)">Anime</button>
+    <button onclick="filterVideos('ads', event)">Ads</button>
+  </div>
+
+  <div class="portfolio">
+    <div class="portfolio-item short" onclick="openModal('sample1.mp4')">
+      <video src="sample1.mp4" muted loop autoplay></video>
+      <h3>Short-form Video</h3>
+    </div>
+    <div class="portfolio-item long" onclick="openModal('sample2.mp4')">
+      <video src="sample2.mp4" muted loop autoplay></video>
+      <h3>Long-form Video</h3>
+    </div>
+    <div class="portfolio-item gaming" onclick="openModal('sample3.mp4')">
+      <video src="sample3.mp4" muted loop autoplay></video>
+      <h3>Gaming Video</h3>
+    </div>
+    <div class="portfolio-item football" onclick="openModal('sample4.mp4')">
+      <video src="sample4.mp4" muted loop autoplay></video>
+      <h3>Football Edit</h3>
+    </div>
+    <div class="portfolio-item ecommerce" onclick="openModal('sample5.mp4')">
+      <video src="sample5.mp4" muted loop autoplay></video>
+      <h3>E-commerce Ad</h3>
+    </div>
+    <div class="portfolio-item documentary" onclick="openModal('sample6.mp4')">
+      <video src="sample6.mp4" muted loop autoplay></video>
+      <h3>Documentary Style</h3>
+    </div>
+    <div class="portfolio-item color" onclick="openModal('sample7.mp4')">
+      <video src="sample7.mp4" muted loop autoplay></video>
+      <h3>Color Grading</h3>
+    </div>
+    <div class="portfolio-item anime" onclick="openModal('sample8.mp4')">
+      <video src="sample8.mp4" muted loop autoplay></video>
+      <h3>Anime Edit</h3>
+    </div>
+    <div class="portfolio-item ads" onclick="openModal('sample9.mp4')">
+      <video src="sample9.mp4" muted loop autoplay></video>
+      <h3>Ad Campaign</h3>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="videoModal">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <video id="modalVideo" controls></video>
+  </div>
+
+  <footer>
+    <h2>Ready to work with us?</h2>
+    <p>Let’s create content that boosts your brand visibility and sales.</p>
+    <button onclick="window.location.href='mailto:contact@editkaro.in'">Contact Us</button>
+  </footer>
+
+  <script>
+    function filterVideos(category, event) {
+      const items = document.querySelectorAll('.portfolio-item');
+      const buttons = document.querySelectorAll('.filter-buttons button');
+
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      items.forEach(item => {
+        item.style.display = 'none';
+        if (category === 'all' || item.classList.contains(category)) {
+          item.style.display = 'block';
+          item.style.animation = 'fadeIn 0.6s forwards';
+        }
+      });
+    }
+
+    function openModal(videoSrc) {
+      const modal = document.getElementById('videoModal');
+      const modalVideo = document.getElementById('modalVideo');
+      modal.style.display = 'flex';
+      modalVideo.src = videoSrc;
+      modalVideo.play();
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('videoModal');
+      const modalVideo = document.getElementById('modalVideo');
+      modal.style.display = 'none';
+      modalVideo.pause();
+      modalVideo.src = '';
+    }
+  </script>
+</body>
+</html>
